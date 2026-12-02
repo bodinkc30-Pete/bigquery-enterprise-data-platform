@@ -1,0 +1,77 @@
+{
+  "phase": 26,
+  "dataset": "financial_ops_synth",
+  "region": "asia-southeast3",
+  "money_unit": "INTEGER_MINOR_UNIT",
+  "tables": {
+    "customers": {
+      "grain": ["customer_id"],
+      "columns": ["customer_id","customer_token","risk_tier","segment","country_code","created_at"]
+    },
+    "accounts": {
+      "grain": ["account_id"],
+      "foreign_keys": {"customer_id": "customers.customer_id"},
+      "columns": ["account_id","customer_id","account_token","currency","account_status","opened_at"]
+    },
+    "merchants": {
+      "grain": ["merchant_id"],
+      "columns": ["merchant_id","merchant_token","merchant_category","country_code","settlement_currency","merchant_status"]
+    },
+    "transactions": {
+      "grain": ["transaction_id"],
+      "foreign_keys": {"account_id": "accounts.account_id", "merchant_id": "merchants.merchant_id"},
+      "columns": ["transaction_id","account_id","merchant_id","idempotency_key","currency","transaction_amount_minor","status","initiated_at","completed_at"]
+    },
+    "payment_events": {
+      "grain": ["payment_event_id"],
+      "foreign_keys": {"transaction_id": "transactions.transaction_id"},
+      "columns": ["payment_event_id","transaction_id","event_sequence","event_type","status","currency","event_amount_minor","event_time"]
+    },
+    "refunds": {
+      "grain": ["refund_id"],
+      "foreign_keys": {"transaction_id": "transactions.transaction_id"},
+      "columns": ["refund_id","transaction_id","currency","refund_amount_minor","status","requested_at","completed_at"]
+    },
+    "reversals": {
+      "grain": ["reversal_id"],
+      "foreign_keys": {"transaction_id": "transactions.transaction_id"},
+      "columns": ["reversal_id","transaction_id","currency","reversal_amount_minor","reason_code","status","created_at"]
+    },
+    "settlement_batches": {
+      "grain": ["settlement_batch_id"],
+      "columns": ["settlement_batch_id","settlement_date","currency","batch_status","item_count","gross_amount_minor","refund_amount_minor","reversal_amount_minor","net_amount_minor"]
+    },
+    "settlement_items": {
+      "grain": ["settlement_item_id"],
+      "foreign_keys": {"settlement_batch_id": "settlement_batches.settlement_batch_id", "transaction_id": "transactions.transaction_id"},
+      "columns": ["settlement_item_id","settlement_batch_id","transaction_id","settlement_date","currency","gross_amount_minor","refund_amount_minor","reversal_amount_minor","net_amount_minor","status"]
+    },
+    "daily_control_totals": {
+      "grain": ["business_date","currency"],
+      "columns": ["business_date","currency","transaction_count","transaction_amount_minor","refund_count","refund_amount_minor","reversal_count","reversal_amount_minor","settlement_item_count","settlement_net_amount_minor","control_status"]
+    }
+  },
+  "domains": {
+    "currencies": ["THB","USD","SGD"],
+    "transaction_status": ["COMPLETED","DECLINED","PENDING","CANCELLED"],
+    "payment_event_type": ["INITIATED","AUTHORIZED","CAPTURED","DECLINED","CANCELLED"],
+    "refund_status": ["COMPLETED"],
+    "reversal_status": ["COMPLETED"],
+    "settlement_status": ["SETTLED"],
+    "control_status": ["MATCHED"]
+  },
+  "money_columns": [
+    "transaction_amount_minor","event_amount_minor","refund_amount_minor",
+    "reversal_amount_minor","gross_amount_minor","net_amount_minor","settlement_net_amount_minor"
+  ],
+  "lifecycle_rules": {
+    "COMPLETED": ["INITIATED","AUTHORIZED","CAPTURED"],
+    "DECLINED": ["INITIATED","DECLINED"],
+    "PENDING": ["INITIATED","AUTHORIZED"],
+    "CANCELLED": ["INITIATED","AUTHORIZED","CANCELLED"]
+  },
+  "privacy_forbidden_columns": [
+    "customer_name","email","phone","address","tax_id","bank_account_number",
+    "card_pan","iban","swift"
+  ]
+}

@@ -6,6 +6,10 @@ Production-oriented **Data Engineering** portfolio centered on **Google Cloud + 
 
 **Portfolio:** [Data Engineering Portfolio](https://bodinkc30-pete.github.io/data-engineering-portfolio/)
 
+## Fresh acceptance follow-up - 2 December 2026
+
+Fresh read-only Google Cloud validation: 12/12 checks passed, 24,890 synthetic source rows, 2,168 mart rows, zero reconciliation and settlement anomalies. Private canonical regression rerun: 464 passed, one private-workshop skip, zero failures (465 total); public replay: 24/24 checks and all ten published CSV hashes matched. Public CI includes the isolated replay. Billing export not found in the configured project, no Organization ancestor; VPC remains design-only. [Fresh evidence and limits](evidence/CLOSURE_FOLLOWUP_20261202.md) | [Candidate practical assessment](evidence/CANDIDATE_PRACTICAL_ASSESSMENT.md).
+
 ## Public evidence review - 2 December 2026
 
 [Evidence register and limitations](evidence/EVIDENCE_REVIEW_20261202.md) | [Fresh offline test log](evidence/review_20261202/public-tests.txt) | [Actual log-view capture](evidence/review_20261202/public-tests.png). All 13 historical summary images reviewed; these are not direct Cloud Console screenshots. Eight new public offline tests passed, including synthetic settlement reconciliation and missing/duplicate item detection. Run python -m unittest discover -s tests -v from a public clone. Historical canonical 447-test count is not the new public suite; VPC Service Controls is design-only, and 94.78% processed-byte reduction is not billed-cost savings.

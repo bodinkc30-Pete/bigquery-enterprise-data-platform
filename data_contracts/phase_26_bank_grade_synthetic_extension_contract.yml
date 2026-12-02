@@ -1,0 +1,145 @@
+phase: 26
+name: bank_grade_synthetic_extension
+status: ACCEPTED
+scope: SYNTHETIC_FINANCIAL_OPERATIONS_ONLY
+purpose: >-
+  Build a production-oriented synthetic financial-operations layer in BigQuery
+  to practice transaction, payment-event, refund, reversal, settlement, control-total,
+  security, audit, and lifecycle patterns without claiming real banking experience.
+truth_boundary:
+  real_bank_data_allowed: false
+  real_bank_employment_claim_allowed: false
+  commerce_data_may_be_called_bank_data: false
+  required_public_label: SYNTHETIC_FINANCIAL_OPERATIONS_SIMULATION
+region: asia-southeast3
+dataset:
+  id: financial_ops_synth
+  lifecycle: PERSIST_THROUGH_PHASE27
+  terraform_managed: true
+  accepted_business_dataset_mutation_allowed: false
+  raw_raveup_dataset_dependency_allowed: false
+currency_policy:
+  currencies: [THB, USD, SGD]
+  cross_currency_aggregation_without_currency_grain_allowed: false
+  fx_conversion_in_phase26: false
+money_policy:
+  storage_unit: INTEGER_MINOR_UNIT
+  canonical_column_suffix: _amount_minor
+  floating_point_money_allowed: false
+entities:
+  customers:
+    grain: [customer_id]
+    pii_policy: TOKEN_AND_NON_IDENTIFYING_ATTRIBUTES_ONLY
+  accounts:
+    grain: [account_id]
+    foreign_keys: [customer_id]
+  merchants:
+    grain: [merchant_id]
+  transactions:
+    grain: [transaction_id]
+    foreign_keys: [account_id, merchant_id]
+    partition_field: initiated_at
+    cluster_fields: [account_id, merchant_id, status]
+  payment_events:
+    grain: [payment_event_id]
+    foreign_keys: [transaction_id]
+    partition_field: event_time
+    cluster_fields: [transaction_id, event_type, status]
+  refunds:
+    grain: [refund_id]
+    foreign_keys: [transaction_id]
+    partition_field: requested_at
+  reversals:
+    grain: [reversal_id]
+    foreign_keys: [transaction_id]
+    partition_field: created_at
+  settlement_batches:
+    grain: [settlement_batch_id]
+    partition_field: settlement_date
+  settlement_items:
+    grain: [settlement_item_id]
+    foreign_keys: [settlement_batch_id, transaction_id]
+    partition_field: settlement_date
+    cluster_fields: [settlement_batch_id, transaction_id, status]
+  daily_control_totals:
+    grain: [business_date, currency]
+    partition_field: business_date
+    cluster_fields: [currency, control_status]
+required_behaviors:
+  - deterministic_synthetic_generation
+  - transaction_lifecycle_validation
+  - payment_event_ordering
+  - idempotency_key_uniqueness
+  - refund_amount_not_above_original_transaction
+  - reversal_validity
+  - settlement_item_uniqueness
+  - settlement_net_amount_consistency
+  - daily_control_total_reconciliation
+  - accepted_platform_integrity_preservation
+bounded_scale:
+  customers_max: 2000
+  accounts_max: 3000
+  merchants_max: 500
+  transactions_max: 25000
+  payment_events_max: 50000
+  total_rows_all_tables_max: 100000
+  deterministic_seed_required: true
+controlled_failure_scenarios:
+  duplicate_transaction_id:
+    expected_detection: GRAIN_UNIQUENESS_FAILURE
+  orphan_account_reference:
+    expected_detection: REFERENTIAL_INTEGRITY_FAILURE
+  payment_event_out_of_order:
+    expected_detection: EVENT_SEQUENCE_FAILURE
+  refund_above_transaction_amount:
+    expected_detection: FINANCIAL_AMOUNT_RULE_FAILURE
+  duplicate_settlement_item:
+    expected_detection: SETTLEMENT_UNIQUENESS_FAILURE
+  daily_control_total_mismatch:
+    expected_detection: CONTROL_TOTAL_FAILURE
+security_and_privacy:
+  customer_name_allowed: false
+  email_allowed: false
+  phone_allowed: false
+  address_allowed: false
+  tax_id_allowed: false
+  bank_account_number_allowed: false
+  card_pan_allowed: false
+  iban_swift_allowed: false
+  synthetic_tokens_required: true
+  public_row_level_payload_allowed: false
+  project_id_in_public_evidence_allowed: false
+  principal_email_in_public_evidence_allowed: false
+cloud_safety:
+  billing_upgrade_allowed: false
+  billing_setting_mutation_allowed: false
+  new_paid_subscription_allowed: false
+  accepted_business_resource_destructive_change_allowed: false
+  raw_company_data_allowed: false
+  real_bank_data_allowed: false
+cost_guardrails:
+  dry_run_before_heavy_query_required: true
+  maximum_bytes_billed_required_for_probe_queries: true
+  bounded_storage_required: true
+  actual_invoice_claim_requires_billing_export: true
+phase_boundary:
+  phase27_financial_reconciliation_reporting_mart: NOT_IMPLEMENTED_IN_PHASE26
+  phase28_cicd: NOT_IMPLEMENTED_IN_PHASE26
+acceptance_requires:
+  - phase25_closed
+  - design_contract_validated
+  - deterministic_generator_validated
+  - ten_bigquery_tables_created_with_expected_schema
+  - synthetic_privacy_scan_pass
+  - grain_and_fk_validation_pass
+  - lifecycle_and_event_ordering_pass
+  - refund_and_reversal_rules_pass
+  - settlement_rules_pass
+  - daily_control_totals_match_detail
+  - controlled_failure_recovery_proven
+  - accepted_core_mart_dq_reconciliation_integrity_preserved
+  - bounded_cost_evidence
+  - targeted_and_full_regression
+  - public_safe_visual_evidence
+  - terraform_zero_drift
+  - phase27_absent

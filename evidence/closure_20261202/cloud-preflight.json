@@ -1,0 +1,15 @@
+{
+    "status":  "CHECKED",
+    "checked_at_utc":  "2026-12-02T14:50:33.271979+00:00",
+    "project_matches_contract":  true,
+    "ancestor_query_exit":  0,
+    "organization_ancestor_count":  0,
+    "billing_query_exit":  0,
+    "billing_enabled":  true,
+    "dataset_list_exit":  0,
+    "datasets_inspected":  9,
+    "dataset_list_errors":  0,
+    "billing_export_candidate_tables":  0,
+    "scope":  "configured project only",
+    "resource_mutation":  false
+}
