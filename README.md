@@ -6,6 +6,10 @@ Production-oriented **Data Engineering** portfolio centered on **Google Cloud + 
 
 **Portfolio:** [Data Engineering Portfolio](https://bodinkc30-pete.github.io/data-engineering-portfolio/)
 
+## Public evidence review - 2 December 2026
+
+[Evidence register and limitations](evidence/EVIDENCE_REVIEW_20261202.md) | [Fresh offline test log](evidence/review_20261202/public-tests.txt) | [Actual log-view capture](evidence/review_20261202/public-tests.png). All 13 historical summary images reviewed; these are not direct Cloud Console screenshots. Eight new public offline tests passed, including synthetic settlement reconciliation and missing/duplicate item detection. Run python -m unittest discover -s tests -v from a public clone. Historical canonical 447-test count is not the new public suite; VPC Service Controls is design-only, and 94.78% processed-byte reduction is not billed-cost savings.
+
 ## Recruiter / Hiring Manager Snapshot
 
 **Core skills demonstrated:** `Google Cloud` · `BigQuery` · `SQL` · `dbt-bigquery` · `Terraform` · `Python` · `Data Modeling` · `Data Quality` · `Reconciliation` · `CI/CD` · `Security & Governance` · `Monitoring & Recovery`
