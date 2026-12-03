@@ -142,3 +142,13 @@ Business workflows may be inspired by real commerce operations, but this public 
 ## Portfolio purpose
 
 The repository is optimized for technical review for **Data Engineer / GCP-BigQuery Data Engineer** roles. The goal is not to make one language look dominant; it is to make the actual engineering capabilities and their evidence easy to inspect.
+
+## Evidence audit — 4 December 2026
+
+Eight offline tests passed. The historical replay passed 24/24 checks, processed 24,890 rows across ten tables, matched ten published hashes and exercised six failure detectors, with zero cloud calls.
+
+[Evidence register, execution scope and remaining gaps](evidence/audit-20261204/EVIDENCE.md) | [Original CI run](https://github.com/bodinkc30-Pete/bigquery-enterprise-data-platform/actions/runs/47110598226) | [Selected execution log](evidence/audit-20261204/selected-execution-log.txt)
+
+![Actual GitHub Actions screenshot](evidence/audit-20261204/ci-direct.png)
+
+The linked register distinguishes native UI screenshots, log-view captures, simulations and unverified production controls.
