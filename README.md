@@ -1,5 +1,10 @@
 # BigQuery Enterprise Data Platform on Google Cloud
 
+## Evidence follow-up - 3 December 2026
+
+Direct BigQuery Explorer crop showing nine datasets (2 Dec 2026); prior read-only cloud validation 12/12 remains the runtime proof. Billing and Organization enforcement remain open. [Evidence and limitations](evidence/CONSOLE_FOLLOWUP_20261203.md).
+
+
 Production-oriented **Data Engineering** portfolio centered on **Google Cloud + BigQuery**, with SQL/dbt transformation, Terraform infrastructure, Python engineering utilities, Data Quality, reconciliation, security/governance, observability, and CI/CD.
 
 > This is the **sanitized public portfolio edition**. It contains representative engineering code, synthetic/portfolio-safe datasets, infrastructure definitions, and publication-safe evidence. Raw company data, PII, credentials, confidential client metrics, private runtime artifacts, and the private working history are intentionally excluded.
