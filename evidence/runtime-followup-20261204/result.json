@@ -1,0 +1,63 @@
+﻿{
+    "checked_at_utc":  "2026-12-03T19:38:55.7965695Z",
+    "table":  "financial_mart_synth.mart_reconciliation_daily",
+    "type":  "TABLE",
+    "metadata_rows":  "1150",
+    "fields":  [
+                   {
+                       "name":  "business_date",
+                       "type":  "DATE",
+                       "mode":  null
+                   },
+                   {
+                       "name":  "currency",
+                       "type":  "STRING",
+                       "mode":  null
+                   },
+                   {
+                       "name":  "control_name",
+                       "type":  "STRING",
+                       "mode":  null
+                   },
+                   {
+                       "name":  "expected_count",
+                       "type":  "INTEGER",
+                       "mode":  null
+                   },
+                   {
+                       "name":  "actual_count",
+                       "type":  "INTEGER",
+                       "mode":  null
+                   },
+                   {
+                       "name":  "count_difference",
+                       "type":  "INTEGER",
+                       "mode":  null
+                   },
+                   {
+                       "name":  "expected_amount_minor",
+                       "type":  "INTEGER",
+                       "mode":  null
+                   },
+                   {
+                       "name":  "actual_amount_minor",
+                       "type":  "INTEGER",
+                       "mode":  null
+                   },
+                   {
+                       "name":  "amount_difference_minor",
+                       "type":  "INTEGER",
+                       "mode":  null
+                   },
+                   {
+                       "name":  "control_status",
+                       "type":  "STRING",
+                       "mode":  null
+                   }
+               ],
+    "query":  "SELECT COUNT(*) AS row_count FROM financial_mart_synth.mart_reconciliation_daily",
+    "dry_run":  true,
+    "estimated_bytes":  0,
+    "actual_query_executed":  false,
+    "resource_mutation":  false
+}

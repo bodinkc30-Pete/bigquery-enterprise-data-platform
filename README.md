@@ -152,3 +152,9 @@ Eight offline tests passed. The historical replay passed 24/24 checks, processed
 ![Actual GitHub Actions screenshot](evidence/audit-20261204/ci-direct.png)
 
 The linked register distinguishes native UI screenshots, log-view captures, simulations and unverified production controls.
+
+## Runtime evidence follow-up — 4 December 2026
+
+Authenticated BigQuery metadata: nine datasets, synthetic reconciliation mart has 1,150 rows (metadata), ten fields; COUNT(*) dry run estimated zero bytes. No actual query result or execution plan, paid resource creation, or IAM change. Screenshot is native CLI, not Console.
+
+[Evidence and limitations](evidence/runtime-followup-20261204/EVIDENCE.md).
