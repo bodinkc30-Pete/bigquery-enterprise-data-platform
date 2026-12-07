@@ -2,7 +2,7 @@
 
 ## Offline engineering upgrade - 7 December 2026
 
-Locked Python 3.12 replay; 17/17 local tests, five validator defects detected and fixed by nine new tests. Financial replay remains 24/24 with all ten CSV hashes unchanged, no cloud calls. Ruff E7/E9/F passes without scoped exceptions. [Before/after and regression evidence](evidence/engineering-upgrade-20261206/EVIDENCE.md). Hosted CI acceptance pending; no new BigQuery execution.
+Locked Python 3.12 replay; 17/17 local tests, five validator defects detected and fixed by nine new tests. Financial replay remains 24/24 with all ten CSV hashes unchanged, no cloud calls. Ruff E7/E9/F passes without scoped exceptions. [Before/after and regression evidence](evidence/engineering-upgrade-20261206/EVIDENCE.md). Hosted CI passed both jobs ([run 47781486850](https://github.com/bodinkc30-Pete/bigquery-enterprise-data-platform/actions/runs/47781486850)); no new BigQuery execution. Existing historical Pub/Sub/Dataflow and IAM evidence reviewed in the upgrade report.
 
 ## Evidence follow-up - 3 December 2026
 

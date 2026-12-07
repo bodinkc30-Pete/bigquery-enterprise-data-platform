@@ -11,7 +11,18 @@ Baseline: c3c4f2d. Public synthetic Phase 26 only. Existing cloud evidence and S
 ![Before: actual local log viewer](before-log-view.png)
 ![After: actual local log viewer](after-log-view.png)
 
-No new native BigQuery UI capture or cloud execution. Billing, organization enforcement, Pub/Sub, IAM/secret management assessment remain deferred. No comparative performance or production-banking claim. Hosted CI acceptance pending.
+No new native BigQuery UI capture or cloud execution. Billing, organization enforcement, Secret Manager and workload identity federation remain unverified. Existing Phase 24 Pub/Sub/Dataflow runtime and Phase 21 IAM evidence reviewed below. No comparative performance or production-banking claim. Hosted CI passed both jobs on c777100; see run 47781486850 below.
+
+## Hosted CI and existing capability review
+
+[Run 47781486850](https://github.com/bodinkc30-Pete/bigquery-enterprise-data-platform/actions/runs/47781486850): publication-safety and terraform-static passed. Two Node.js 20 action deprecation warnings; action-version maintenance deferred. No fresh cloud calls.
+
+![Native GitHub Actions run page](github-actions-pilot.png)
+
+- [Historical Phase 24 streaming](../phase_24_streaming_runtime_final.json): 18/18 checks, 11 distinct events, 23 output rows, 12 duplicate extra rows, one dead-letter and corrected recovery. At-least-once, not exactly-once; resources torn down.
+- [Historical Terraform teardown](../phase_24_terraform_zero_drift.json): 18/18 checks, zero drift.
+- [Historical Phase 21 IAM](../phase_21_security_runtime.json): 16/16 checks, three keyless identities and zero user-managed keys. Native dynamic masking required organization; SQL masked projection fallback. Phase 24 project-level subscriber scope merits least-privilege review before redeployment.
+- dbt uses OAuth and environment project configuration. No Secret Manager or workload identity federation deployment verified. Billing, organization enforcement and fresh native console evidence remain deferred.
 
 ## SHA-256 (committed evidence bytes)
 - after-format-replay.txt: eadab67189d1f96db159788ea2d3fe47a4c75228ec2b5899515cb69779c41f56
@@ -24,4 +35,5 @@ No new native BigQuery UI capture or cloud execution. Billing, organization enfo
 - before-log-view.png: e8dd4e06a262a9c449b13e95f1e9a0746712e98df65a4a1ed7e378b8a326400f
 - before-replay.txt: eadab67189d1f96db159788ea2d3fe47a4c75228ec2b5899515cb69779c41f56
 - before-tests.txt: 93ba6dfce2da64934d787b89f1ada5ffd773f609221c0704c276d40406a41473
+- github-actions-pilot.png: 1852761607d520bb3752e860e5cb9eedc8b6f22e1df100d50937399d6cc6ddb1
 - new-contract-before.txt: a503cf6ed056fc43d121f8ec337bda68388f8161d3d1db99713cfda7082d6469
