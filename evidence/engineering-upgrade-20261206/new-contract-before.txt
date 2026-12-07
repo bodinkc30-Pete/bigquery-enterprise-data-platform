@@ -1,0 +1,84 @@
+test_balanced_but_wrong_refund (test_engineering_contracts.EngineeringContracts.test_balanced_but_wrong_refund) ... FAIL
+test_balanced_but_wrong_reversal (test_engineering_contracts.EngineeringContracts.test_balanced_but_wrong_reversal) ... FAIL
+test_duplicate_settlement_item (test_engineering_contracts.EngineeringContracts.test_duplicate_settlement_item) ... ok
+test_invalid_item_status (test_engineering_contracts.EngineeringContracts.test_invalid_item_status) ... FAIL
+test_missing_settlement_item (test_engineering_contracts.EngineeringContracts.test_missing_settlement_item) ... ok
+test_original_settlement (test_engineering_contracts.EngineeringContracts.test_original_settlement) ... ok
+test_privacy_after_row_10000 (test_engineering_contracts.EngineeringContracts.test_privacy_after_row_10000) ... FAIL
+test_privacy_clean_synthetic (test_engineering_contracts.EngineeringContracts.test_privacy_clean_synthetic) ... <worktree>/src\validation\phase26_financial_synth_validator.py:214: Pandas4Warning: For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.
+See https://pandas.pydata.org/docs/user_guide/migration-3-strings.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.
+  for col in df.select_dtypes(include="object").columns:
+<worktree>/src\validation\phase26_financial_synth_validator.py:214: Pandas4Warning: For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.
+See https://pandas.pydata.org/docs/user_guide/migration-3-strings.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.
+  for col in df.select_dtypes(include="object").columns:
+<worktree>/src\validation\phase26_financial_synth_validator.py:214: Pandas4Warning: For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.
+See https://pandas.pydata.org/docs/user_guide/migration-3-strings.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.
+  for col in df.select_dtypes(include="object").columns:
+<worktree>/src\validation\phase26_financial_synth_validator.py:214: Pandas4Warning: For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.
+See https://pandas.pydata.org/docs/user_guide/migration-3-strings.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.
+  for col in df.select_dtypes(include="object").columns:
+<worktree>/src\validation\phase26_financial_synth_validator.py:214: Pandas4Warning: For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.
+See https://pandas.pydata.org/docs/user_guide/migration-3-strings.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.
+  for col in df.select_dtypes(include="object").columns:
+<worktree>/src\validation\phase26_financial_synth_validator.py:214: Pandas4Warning: For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.
+See https://pandas.pydata.org/docs/user_guide/migration-3-strings.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.
+  for col in df.select_dtypes(include="object").columns:
+<worktree>/src\validation\phase26_financial_synth_validator.py:214: Pandas4Warning: For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.
+See https://pandas.pydata.org/docs/user_guide/migration-3-strings.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.
+  for col in df.select_dtypes(include="object").columns:
+<worktree>/src\validation\phase26_financial_synth_validator.py:214: Pandas4Warning: For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.
+See https://pandas.pydata.org/docs/user_guide/migration-3-strings.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.
+  for col in df.select_dtypes(include="object").columns:
+<worktree>/src\validation\phase26_financial_synth_validator.py:214: Pandas4Warning: For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.
+See https://pandas.pydata.org/docs/user_guide/migration-3-strings.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.
+  for col in df.select_dtypes(include="object").columns:
+<worktree>/src\validation\phase26_financial_synth_validator.py:214: Pandas4Warning: For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.
+See https://pandas.pydata.org/docs/user_guide/migration-3-strings.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.
+  for col in df.select_dtypes(include="object").columns:
+ok
+test_privacy_string_dtype (test_engineering_contracts.EngineeringContracts.test_privacy_string_dtype) ... FAIL
+
+======================================================================
+FAIL: test_balanced_but_wrong_refund (test_engineering_contracts.EngineeringContracts.test_balanced_but_wrong_refund)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/tests\test_engineering_contracts.py", line 46, in test_balanced_but_wrong_refund
+    self.assertFalse(validator._settlement_valid(self.altered_deduction("refund_amount_minor")))
+AssertionError: np.True_ is not false
+
+======================================================================
+FAIL: test_balanced_but_wrong_reversal (test_engineering_contracts.EngineeringContracts.test_balanced_but_wrong_reversal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/tests\test_engineering_contracts.py", line 49, in test_balanced_but_wrong_reversal
+    self.assertFalse(
+AssertionError: np.True_ is not false
+
+======================================================================
+FAIL: test_invalid_item_status (test_engineering_contracts.EngineeringContracts.test_invalid_item_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/tests\test_engineering_contracts.py", line 56, in test_invalid_item_status
+    self.assertFalse(validator._settlement_valid(t))
+AssertionError: np.True_ is not false
+
+======================================================================
+FAIL: test_privacy_after_row_10000 (test_engineering_contracts.EngineeringContracts.test_privacy_after_row_10000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/tests\test_engineering_contracts.py", line 72, in test_privacy_after_row_10000
+    self.assertFalse(validator._privacy_clean(t))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_privacy_string_dtype (test_engineering_contracts.EngineeringContracts.test_privacy_string_dtype)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/tests\test_engineering_contracts.py", line 67, in test_privacy_string_dtype
+    self.assertFalse(validator._privacy_clean(t))
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.557s
+
+FAILED (failures=5)

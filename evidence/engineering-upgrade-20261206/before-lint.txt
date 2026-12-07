@@ -1,0 +1,6 @@
+12	E702	[ ] multiple-statements-on-one-line-semicolon
+ 6	E701	[ ] multiple-statements-on-one-line-colon
+ 1	F401	[*] unused-import
+ 1	F841	[ ] unused-variable
+Found 20 errors.
+[*] 1 fixable with the `--fix` option (1 hidden fix can be enabled with the `--unsafe-fixes` option).

@@ -1,5 +1,9 @@
 # BigQuery Enterprise Data Platform on Google Cloud
 
+## Offline engineering upgrade - 7 December 2026
+
+Locked Python 3.12 replay; 17/17 local tests, five validator defects detected and fixed by nine new tests. Financial replay remains 24/24 with all ten CSV hashes unchanged, no cloud calls. Ruff E7/E9/F passes without scoped exceptions. [Before/after and regression evidence](evidence/engineering-upgrade-20261206/EVIDENCE.md). Hosted CI acceptance pending; no new BigQuery execution.
+
 ## Evidence follow-up - 3 December 2026
 
 Direct BigQuery Explorer crop showing nine datasets (2 Dec 2026); prior read-only cloud validation 12/12 remains the runtime proof. Billing and Organization enforcement remain open. [Evidence and limitations](evidence/CONSOLE_FOLLOWUP_20261203.md).

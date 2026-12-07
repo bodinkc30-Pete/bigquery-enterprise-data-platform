@@ -11,10 +11,13 @@ PROJECT = Path(__file__).resolve().parents[2]
 _workshop = os.environ.get("P08_PRIVATE_WORKSHOP")
 WORKSHOP = Path(_workshop) if _workshop else None
 
+
 def _workshop_root() -> Path:
     if WORKSHOP is None:
         raise RuntimeError("Set P08_PRIVATE_WORKSHOP to the local private workshop path.")
     return WORKSHOP
+
+
 SAFE = PROJECT / "data" / "portfolio_safe"
 CLASSIFICATION = PROJECT / "data_contracts" / "phase_02_field_classification.csv"
 REGISTRY = PROJECT / "data_contracts" / "phase_01_source_registry.csv"
@@ -54,17 +57,37 @@ def restricted_raw_values() -> set[str]:
     frames.append(("CREATOR_MASTER", "csv", pd.read_csv(creators, low_memory=False)))
 
     pay_xls = pd.ExcelFile(payment)
-    frames.append(("CREATOR_LIVE_PAYMENT", pay_xls.sheet_names[14], pd.read_excel(payment, sheet_name=14, header=1)))
-    frames.append(("CREATOR_LIVE_PAYMENT", pay_xls.sheet_names[15], pd.read_excel(payment, sheet_name=15, header=18)))
+    frames.append(
+        (
+            "CREATOR_LIVE_PAYMENT",
+            pay_xls.sheet_names[14],
+            pd.read_excel(payment, sheet_name=14, header=1),
+        )
+    )
+    frames.append(
+        (
+            "CREATOR_LIVE_PAYMENT",
+            pay_xls.sheet_names[15],
+            pd.read_excel(payment, sheet_name=15, header=18),
+        )
+    )
 
     paw_xls = pd.ExcelFile(paw)
     paw_headers = {0: 10, 1: 3, 2: 3, 3: 3, 4: 1, 5: 0, 6: 0, 7: 2, 9: 1}
     for idx, header in paw_headers.items():
-        frames.append(("MESSY_SOURCE_ONBOARDING_LAB", paw_xls.sheet_names[idx], pd.read_excel(paw, sheet_name=idx, header=header)))
+        frames.append(
+            (
+                "MESSY_SOURCE_ONBOARDING_LAB",
+                paw_xls.sheet_names[idx],
+                pd.read_excel(paw, sheet_name=idx, header=header),
+            )
+        )
 
     values: set[str] = set()
     for role, sheet, df in frames:
-        positions = fields[(fields["source_role"].eq(role)) & (fields["sheet_name"].eq(sheet))]["column_position"].astype(int)
+        positions = fields[(fields["source_role"].eq(role)) & (fields["sheet_name"].eq(sheet))][
+            "column_position"
+        ].astype(int)
         for pos in positions:
             if 0 <= pos < df.shape[1]:
                 values.update(_clean_values(df.iloc[:, pos]))
@@ -103,7 +126,9 @@ def validate() -> dict:
         "raw_restricted_exact_overlap_count": len(overlap),
         **patterns,
     }
-    result["status"] = "PASS" if len(overlap) == 0 and all(v == 0 for k, v in patterns.items()) else "FAIL"
+    result["status"] = (
+        "PASS" if len(overlap) == 0 and all(v == 0 for k, v in patterns.items()) else "FAIL"
+    )
     return result
 
 

@@ -1,0 +1,13 @@
+test_cost_record (test_public_evidence.PublicChecks.test_cost_record) ... ok
+test_fault_recovery (test_public_evidence.PublicChecks.test_fault_recovery) ... ok
+test_incident_record (test_public_evidence.PublicChecks.test_incident_record) ... ok
+test_keys_currency (test_public_evidence.PublicChecks.test_keys_currency) ... ok
+test_manifest_rows (test_public_evidence.PublicChecks.test_manifest_rows) ... ok
+test_runtime_record (test_public_evidence.PublicChecks.test_runtime_record) ... ok
+test_security_boundary (test_public_evidence.PublicChecks.test_security_boundary) ... ok
+test_settlement (test_public_evidence.PublicChecks.test_settlement) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.503s
+
+OK

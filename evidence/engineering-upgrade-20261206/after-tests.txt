@@ -1,0 +1,22 @@
+test_balanced_but_wrong_refund (test_engineering_contracts.EngineeringContracts.test_balanced_but_wrong_refund) ... ok
+test_balanced_but_wrong_reversal (test_engineering_contracts.EngineeringContracts.test_balanced_but_wrong_reversal) ... ok
+test_duplicate_settlement_item (test_engineering_contracts.EngineeringContracts.test_duplicate_settlement_item) ... ok
+test_invalid_item_status (test_engineering_contracts.EngineeringContracts.test_invalid_item_status) ... ok
+test_missing_settlement_item (test_engineering_contracts.EngineeringContracts.test_missing_settlement_item) ... ok
+test_original_settlement (test_engineering_contracts.EngineeringContracts.test_original_settlement) ... ok
+test_privacy_after_row_10000 (test_engineering_contracts.EngineeringContracts.test_privacy_after_row_10000) ... ok
+test_privacy_clean_synthetic (test_engineering_contracts.EngineeringContracts.test_privacy_clean_synthetic) ... ok
+test_privacy_string_dtype (test_engineering_contracts.EngineeringContracts.test_privacy_string_dtype) ... ok
+test_cost_record (test_public_evidence.PublicChecks.test_cost_record) ... ok
+test_fault_recovery (test_public_evidence.PublicChecks.test_fault_recovery) ... ok
+test_incident_record (test_public_evidence.PublicChecks.test_incident_record) ... ok
+test_keys_currency (test_public_evidence.PublicChecks.test_keys_currency) ... ok
+test_manifest_rows (test_public_evidence.PublicChecks.test_manifest_rows) ... ok
+test_runtime_record (test_public_evidence.PublicChecks.test_runtime_record) ... ok
+test_security_boundary (test_public_evidence.PublicChecks.test_security_boundary) ... ok
+test_settlement (test_public_evidence.PublicChecks.test_settlement) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.827s
+
+OK

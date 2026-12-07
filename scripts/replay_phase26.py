@@ -1,4 +1,5 @@
 """Reproduce Phase 26 in an isolated historical-scope synthetic lab."""
+
 import hashlib
 import json
 import shutil
@@ -16,6 +17,7 @@ FILES = (
     "evidence/phase_26_design_validation.json",
 )
 
+
 def main():
     with tempfile.TemporaryDirectory(prefix="p06-phase26-") as tmp:
         lab = Path(tmp)
@@ -25,22 +27,42 @@ def main():
             shutil.copy2(ROOT / rel, target)
         # Reconstruct the historical phase scope; never rewrite public datasets.
         for rel in FILES[:2]:
-            subprocess.run([sys.executable, str(lab / rel)], cwd=lab,
-                           capture_output=True, check=True)
+            subprocess.run(
+                [sys.executable, str(lab / rel)], cwd=lab, capture_output=True, check=True
+            )
         result = json.loads((lab / "evidence/phase_26_generator_validation.json").read_text())
         assert result["status"] == "PASS"
-        manifest = json.loads((ROOT / "data/financial_ops_synth/phase_26_manifest.json").read_text(encoding="utf-8-sig"))
+        manifest = json.loads(
+            (ROOT / "data/financial_ops_synth/phase_26_manifest.json").read_text(
+                encoding="utf-8-sig"
+            )
+        )
         for entry in manifest["tables"]:
             name = entry["table"] + ".csv"
             new = (lab / "data/financial_ops_synth" / name).read_bytes()
             old = (ROOT / "data/financial_ops_synth" / name).read_bytes().replace(b"\r\n", b"\n")
-            assert hashlib.sha256(new).hexdigest() == entry["sha256"] == hashlib.sha256(old).hexdigest(), name
-        print(json.dumps({"mode": "ISOLATED_HISTORICAL_PHASE26_REPLAY", "status": result["status"],
-                          "passed": result["passed"], "checks": result["check_count"],
-                          "rows": result["total_rows"], "tables": result["table_count"],
-                          "published_hashes_matched": len(manifest["tables"]),
-                          "failure_detectors": sum(result["controlled_failure_detection"].values()),
-                          "cloud_calls": 0}, indent=2))
+            assert (
+                hashlib.sha256(new).hexdigest()
+                == entry["sha256"]
+                == hashlib.sha256(old).hexdigest()
+            ), name
+        print(
+            json.dumps(
+                {
+                    "mode": "ISOLATED_HISTORICAL_PHASE26_REPLAY",
+                    "status": result["status"],
+                    "passed": result["passed"],
+                    "checks": result["check_count"],
+                    "rows": result["total_rows"],
+                    "tables": result["table_count"],
+                    "published_hashes_matched": len(manifest["tables"]),
+                    "failure_detectors": sum(result["controlled_failure_detection"].values()),
+                    "cloud_calls": 0,
+                },
+                indent=2,
+            )
+        )
+
 
 if __name__ == "__main__":
     main()

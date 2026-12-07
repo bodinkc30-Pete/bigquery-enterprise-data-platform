@@ -1,7 +1,7 @@
 name: Public Portfolio CI
 on:
   push:
-    branches: [main]
+    branches: [main, upgrade/p06-engineering-standard]
   pull_request:
     branches: [main]
 jobs:
@@ -14,14 +14,20 @@ jobs:
           python-version: '3.12'
       - name: Privacy publication guard
         run: python tools/publication_guard.py
+      - name: Install pinned uv
+        run: python -m pip install uv==0.12.10
+      - name: Sync locked replay dependencies
+        run: uv sync --locked
+      - name: Ruff lint and format
+        run: |
+          uv run --locked ruff check src tools scripts tests
+          uv run --locked ruff format --check src tools scripts tests
       - name: Offline synthetic data and evidence tests
-        run: python -m unittest discover -s tests -v
-      - name: Install replay dependencies
-        run: python -m pip install -r requirements-replay.txt
+        run: uv run --locked python -m unittest discover -s tests -v
       - name: Isolated Phase 26 replay
-        run: python scripts/replay_phase26.py
+        run: uv run --locked python scripts/replay_phase26.py
       - name: Python syntax check
-        run: python -m compileall -q src tools
+        run: uv run --locked python -m compileall -q src tools scripts tests
   terraform-static:
     runs-on: ubuntu-latest
     steps:

@@ -1,0 +1,11 @@
+{
+  "mode": "ISOLATED_HISTORICAL_PHASE26_REPLAY",
+  "status": "PASS",
+  "passed": 24,
+  "checks": 24,
+  "rows": 24890,
+  "tables": 10,
+  "published_hashes_matched": 10,
+  "failure_detectors": 6,
+  "cloud_calls": 0
+}
