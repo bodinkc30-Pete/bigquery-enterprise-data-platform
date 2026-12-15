@@ -1,7 +1,7 @@
 name: Public Portfolio CI
 on:
   push:
-    branches: [main, upgrade/p06-engineering-standard]
+    branches: [main, upgrade/p06-engineering-standard, upgrade/neo-reusable-qa-integration]
   pull_request:
     branches: [main]
 jobs:
@@ -35,3 +35,14 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
       - name: Terraform format check
         run: terraform fmt -check -recursive terraform
+
+  neo-qa:
+    needs: ["publication-safety", "terraform-static"]
+    if: always()
+    permissions:
+      contents: read
+    uses: bodinkc30-Pete/data-engineering-portfolio/.github/workflows/neo-qa-reusable.yml@b2e22066be52edfd3610a0cce9703a9dfca82e26
+    with:
+      gate_sha: b2e22066be52edfd3610a0cce9703a9dfca82e26
+      required_jobs: '["publication-safety","terraform-static"]'
+      observed_jobs: ${{ format('{{"publication-safety":"{0}","terraform-static":"{1}"}}', needs['publication-safety'].result, needs['terraform-static'].result) }}
