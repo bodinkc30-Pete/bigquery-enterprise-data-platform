@@ -8,6 +8,8 @@ jobs:
   publication-safety:
     runs-on: ubuntu-latest
     steps:
+      - name: Deliberate synthetic publication safety failure (do not merge)
+        run: exit 1
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
